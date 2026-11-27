@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRONPULSE OS - AI Gym Routine Architect & Form Visualization Studio</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="logo-group">
+      <div class="logo-badge">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 5v14M18 5v14M2 9h4M2 15h4M18 9h4M18 15h4M6 12h12"></path>
+        </svg>
+      </div>
+      <div class="logo-title">
+        <h1>IRONPULSE OS</h1>
+        <p>Smart Gym Architect • Full Equipment • Form Visualizer</p>
+      </div>
+    </div>
+
+    <!-- Quick Profile Presets for instant testing -->
+    <div class="header-actions">
+      <div class="presets-container">
+        <span class="presets-label">⚡ Quick Presets:</span>
+        <button class="preset-chip" data-preset="male_hypertrophy" title="25yo, 75kg, 178cm - 5 Days">25yo Muscle (5D)</button>
+        <button class="preset-chip" data-preset="female_tone" title="34yo, 63kg, 166cm - 4 Days">34yo Tone (4D)</button>
+        <button class="preset-chip" data-preset="senior_vitality" title="54yo, 82kg, 175cm - 4 Days">54yo Vitality (4D)</button>
+        <button class="preset-chip" data-preset="elite_athlete" title="28yo, 88kg, 186cm - 6 Days">28yo PPL (6D)</button>
+        <button class="preset-chip" data-preset="daily_7day" title="30yo, 80kg, 180cm - 7 Days">Daily Pro (7D)</button>
+      </div>
+
+      <button id="btnPrintRoutine" class="btn-header-action" title="Print Routine or Save as PDF">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        Print / PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Application Body -->
+  <main class="app-main">
+    
+    <!-- Left Sidebar: Profile & Routine Inputs -->
+    <aside class="input-sidebar">
+      <div class="glass-card">
+        <div class="card-header">
+          <h2>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            Biometric Profile
+          </h2>
+          <p>Provide your physical metrics to architect your optimal routine.</p>
+        </div>
+
+        <form id="profileForm">
+          <!-- Height Input -->
+          <div class="form-group">
+            <div class="form-label-row">
+              <label class="form-label" for="inputHeight">
+                <span>Height</span>
+              </label>
+              <div class="unit-toggle" id="heightUnitToggle">
+                <button type="button" class="unit-btn active" data-unit="cm">CM</button>
+                <button type="button" class="unit-btn" data-unit="ft">FT / IN</button>
+              </div>
+            </div>
+            <div class="input-with-slider">
+              <div class="input-number-wrapper">
+                <input type="number" id="inputHeight" class="form-input" min="120" max="230" value="178">
+                <span class="input-unit-label" id="heightUnitLabel">cm</span>
+              </div>
+              <input type="range" id="sliderHeight" class="form-range" min="120" max="230" value="178">
+            </div>
+          </div>
+
+          <!-- Weight Input -->
+          <div class="form-group">
+            <div class="form-label-row">
+              <label class="form-label" for="inputWeight">
+                <span>Weight</span>
+              </label>
+              <div class="unit-toggle" id="weightUnitToggle">
+                <button type="button" class="unit-btn active" data-unit="kg">KG</button>
+                <button type="button" class="unit-btn" data-unit="lbs">LBS</button>
+              </div>
+            </div>
+            <div class="input-with-slider">
+              <div class="input-number-wrapper">
+                <input type="number" id="inputWeight" class="form-input" min="35" max="200" step="0.5" value="75">
+                <span class="input-unit-label" id="weightUnitLabel">kg</span>
+              </div>
+              <input type="range" id="sliderWeight" class="form-range" min="35" max="200" step="0.5" value="75">
+            </div>
+          </div>
+
+          <!-- Age Input -->
+          <div class="form-group">
+            <div class="form-label-row">
+              <label class="form-label" for="inputAge">
+                <span>Age</span>
+              </label>
+              <span id="ageBadge" style="font-size: 0.72rem; color: var(--accent-cyan); font-weight: 600;">Prime (25 yrs)</span>
+            </div>
+            <div class="input-with-slider">
+              <div class="input-number-wrapper">
+                <input type="number" id="inputAge" class="form-input" min="14" max="90" value="25">
+                <span class="input-unit-label">years</span>
+              </div>
+              <input type="range" id="sliderAge" class="form-range" min="14" max="90" value="25">
+            </div>
+          </div>
+
+          <!-- Gender Selection -->
+          <div class="form-group">
+            <div class="form-label-row">
+              <label class="form-label">Biological Sex (for BMR calculation)</label>
+            </div>
+            <div class="choice-chips-grid" id="genderSelector">
+              <div class="choice-chip active" data-gender="male">
+                <span class="choice-icon">♂</span> Male
+              </div>
+              <div class="choice-chip" data-gender="female">
+                <span class="choice-icon">♀</span> Female
+              </div>
+            </div>
+          </div>
+
+          <!-- Days Frequency Selector (4, 5, 6, 7 Days) -->
+          <div class="form-group">
+            <div class="form-label-row">
+              <label class="form-label">
+                <span>Workout Days Per Week</span>
+              </label>
+              <span style="font-size: 0.72rem; color: var(--accent-amber); font-weight: 700;">Select Frequency</span>
+            </div>
+            <div class="frequency-selector-grid" id="frequencySelector">
+              <div class="freq-card-btn" data-freq="4">
+                <span class="freq-num">4</span>
+                <span class="freq-sub">Days</span>
+                <span class="freq-desc">Upper/Lower</span>
+              </div>
+              <div class="freq-card-btn active" data-freq="5">
+                <span class="freq-num">5</span>
+                <span class="freq-sub">Days</span>
+                <span class="freq-desc">PPL + U/L</span>
+              </div>
+              <div class="freq-card-btn" data-freq="6">
+                <span class="freq-num">6</span>
+                <span class="freq-sub">Days</span>
+                <span class="freq-desc">PPL x 2</span>
+              </div>
+              <div class="freq-card-btn" data-freq="7">
+                <span class="freq-num">7</span>
+                <span class="freq-sub">Days</span>
+                <span class="freq-desc">Daily Athlete</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fitness Goal Selection -->
+          <div class="form-group">
+            <div class="form-label-row">
+              <label class="form-label">Primary Training Goal</label>
+            </div>
+            <div class="choice-chips-grid" id="goalSelector">
+              <div class="choice-chip active" data-goal="hypertrophy">
+                <span class="choice-icon">💪</span> Hypertrophy
+              </div>
+              <div class="choice-chip" data-goal="fat_loss">
+                <span class="choice-icon">🔥</span> Fat Loss
+              </div>
+              <div class="choice-chip" data-goal="strength">
+                <span class="choice-icon">⚡</span> Strength & Power
+              </div>
+              <div class="choice-chip" data-goal="longevity">
+                <span class="choice-icon">🛡️</span> Longevity & Health
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-generate-routine">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+            Generate Custom Weekly Routine
+          </button>
+        </form>
+      </div>
+    </aside>
+
+    <!-- Right Content Area: Diagnostics & Routine Viewer -->
+    <section class="results-area">
+
+      <!-- Compact Biometric & Metabolic Diagnostics Strip -->
+      <div class="biometrics-strip">
+        <div class="bio-pill">
+          <span class="bio-icon">⚖️</span>
+          <span class="bio-label">BMI:</span>
+          <strong id="bmiValue">23.7</strong>
+          <span class="stat-pill" id="bmiPill" style="background: rgba(34, 197, 94, 0.15); color: #22c55e;">Normal</span>
+          <span class="bio-sub" id="idealWeightText">Ideal: 60-77 kg</span>
+        </div>
+        <div class="bio-pill">
+          <span class="bio-icon">⚡</span>
+          <span class="bio-label">TDEE:</span>
+          <strong id="tdeeValue">2,740</strong>
+          <span class="bio-sub" id="targetCalorieText">Target: 3,040 kcal</span>
+        </div>
+        <div class="bio-pill">
+          <span class="bio-icon">🍗</span>
+          <span class="bio-label">Protein:</span>
+          <strong id="proteinValue">150g</strong>
+          <span class="bio-sub" id="macroRatioText">C: 380g • F: 84g</span>
+        </div>
+        <div class="bio-pill">
+          <span class="bio-icon">💧</span>
+          <span class="bio-label">Water:</span>
+          <strong id="waterText">3.4L</strong>
+        </div>
+        <button type="button" class="btn-toggle-insights" id="btnToggleInsights" title="Toggle Age-Specific Recovery Insights">
+          <span id="insightBadge">Age Protocol</span> ▾
+        </button>
+      </div>
+
+      <!-- Collapsible Age Insights Drawer -->
+      <div class="insight-callout-box" id="insightCalloutBox" style="display: none;">
+        <div class="insight-callout-header">
+          <span class="insight-badge" id="insightBadgeExpanded">Age Adaptation Keys</span>
+          <span style="font-size: 0.75rem; color: var(--text-muted);">Biomechanical Recommendations</span>
+        </div>
+        <ul class="insight-list" id="insightList">
+          <li>Ideal age bracket for high mechanical tension, progressive overload, and explosive power.</li>
+          <li>Track weights and reps meticulously; aim to add 2.5kg or 1 rep every 1-2 weeks on main compounds.</li>
+          <li>Incorporate Zone 2 cardio twice weekly to maximize mitochondrial density and capillary delivery.</li>
+        </ul>
+      </div>
+
+      <!-- Routine Architecture Overview -->
+      <div class="routine-header-card" id="routineSection">
+        <div class="routine-title-info">
+          <h2 id="routineName">5-Day Push / Pull / Legs + Upper / Lower Split</h2>
+          <p id="routineTagline">The sweet spot for serious aesthetic development and athletic conditioning.</p>
+        </div>
+        <div class="routine-tags">
+          <span class="routine-tag" id="tagFrequency">5 Training Days</span>
+          <span class="routine-tag" id="tagRecovery">2 Recovery Days</span>
+          <span class="routine-tag" style="border-color: var(--accent-cyan); color: var(--accent-cyan);">Full Gym Equipment</span>
+        </div>
+      </div>
+
+      <!-- Weekly Schedule Day Tabs (Day 1 through Day 7) -->
+      <div class="weekly-days-tabs" id="daysTabsContainer">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Selected Day Workout Routine Container -->
+      <div class="day-routine-view" id="dayRoutineView">
+        <!-- Rendered dynamically -->
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Interactive Biomechanical Form & Visualization Modal -->
+  <div class="modal-overlay" id="visualModalOverlay">
+    <div class="modal-window">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <h2 id="modalExerciseTitle">Barbell Flat Bench Press</h2>
+          <span class="muscle-pill primary" id="modalCategoryBadge">Chest</span>
+        </div>
+        <button class="btn-close-modal" id="btnCloseModal" title="Close">✕</button>
+      </div>
+
+      <div class="modal-body" id="modalBody">
+        <!-- Rendered dynamically via visualizer.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Audio-Visual Gym Rest Timer Widget -->
+  <div class="floating-timer-widget" id="floatingTimerWidget">
+    <div class="timer-circle-visual">
+      <svg class="timer-circle-svg" width="48" height="48" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="20" stroke="rgba(255,255,255,0.1)" stroke-width="4" fill="none"></circle>
+        <circle id="timerProgressCircle" cx="24" cy="24" r="20" stroke="var(--accent-cyan)" stroke-width="4" fill="none" stroke-dasharray="125.6" stroke-dashoffset="0" stroke-linecap="round"></circle>
+      </svg>
+      <span class="timer-display-digits" id="timerDigits">01:30</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 2px;">
+      <span style="font-size: 0.72rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700;">Rest Interval</span>
+      <span style="font-size: 0.8rem; font-weight: 700; color: #fff;" id="timerLabel">Between Sets</span>
+    </div>
+    <div class="timer-controls-group">
+      <button class="btn-timer-ctrl primary" id="btnTimerToggle">Start</button>
+      <button class="btn-timer-ctrl" id="btnTimerAdd30">+30s</button>
+      <button class="btn-timer-ctrl" id="btnTimerReset">Reset</button>
+    </div>
+  </div>
+
+  <!-- Main ES6 Application Controller -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

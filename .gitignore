@@ -1,0 +1,23 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temporary & Scratch Files
+scratch/
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# Environment & IDE
+.vscode/
+.idea/
+*.suo
+*.user
+.env
+.env.local
+
+# Antigravity artifacts
+.gemini/
